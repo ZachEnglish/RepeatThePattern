@@ -9,10 +9,17 @@ Everything needed to build the game: a custom circuit board and a 3D-printed cas
 
 | File | What it is |
 |---|---|
-| `simon-game.kicad_pro`, `.kicad_sch` | KiCad project and schematic |
+| `simon-game.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | KiCad project, schematic and board layout |
 | `BOM.csv` | Full parts list, including the parts soldered by hand |
 | `NETS.md` | Every net and the pins it connects |
+| `jlcpcb/simon-game-gerbers.zip` | Gerber and drill files to upload to JLCPCB |
 | `jlcpcb/BOM-JLCPCB.csv`, `jlcpcb/CPL-JLCPCB.csv` | Parts list and placement file for JLCPCB assembly |
+
+These files match the boards ordered in December 2026, except that a personal label was removed
+from the front silkscreen. Copper, drills and parts are unchanged.
+
+For JLCPCB's assembly order, choose a LeadFree HASL surface finish. OSP was rejected with a
+"params error".
 
 JLCPCB does not fit these three, so order and solder them separately:
 
