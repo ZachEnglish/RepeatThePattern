@@ -1,0 +1,7 @@
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+# The signing key decides whose updates the devices accept. Keep it private and backed up.
+keys/
+*.pem
