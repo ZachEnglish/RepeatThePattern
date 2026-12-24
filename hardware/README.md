@@ -10,6 +10,7 @@ Everything needed to build the game: a custom circuit board and a 3D-printed cas
 | File | What it is |
 |---|---|
 | `simon-game.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | KiCad project, schematic and board layout |
+| `preview front.png`, `preview back.png` | Computer renders of the assembled board. The buttons and USB-C port are drawn with similar parts |
 | `BOM.csv` | Full parts list, including the parts soldered by hand |
 | `NETS.md` | Every net and the pins it connects |
 | `jlcpcb/simon-game-gerbers.zip` | Gerber and drill files to upload to JLCPCB |
