@@ -1,0 +1,34 @@
+Designators,Qty,Value,KiCad footprint,LCSC part,JLCPCB library type,Stock (when checked),Unit price USD,Assembly,Notes
+C1 C2 C3 C4 C5 C6 C7,7,10uF,Capacitor_SMD:C_0805_2012Metric,C15850,Basic,9222598,0.022,JLCPCB,
+C8,1,1uF,Capacitor_SMD:C_0603_1608Metric,C15849,Basic,12236903,0.0087,JLCPCB,
+C9 C10 C21 C22 C23 C24 C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C36 C37 C38 C39 C40,22,100nF,Capacitor_SMD:C_0603_1608Metric,C14663,Basic,36684013,,JLCPCB,
+C11 C12 C13 C14,4,22uF,Capacitor_SMD:C_1206_3216Metric,C12891,Basic,2223039,0.08,JLCPCB,
+D1,1,SMF5.0A (TVS 5V),Diode_SMD:D_SOD-123F,C193402,Extended,356960,0.028,JLCPCB,"VBUS TVS, unidirectional, 5V standoff"
+D2,1,KT-0603R red,LED_SMD:LED_0603_1608Metric,C2286,Basic,9319653,0.0076,JLCPCB,charge indicator
+D3,1,SS34 Schottky,Diode_SMD:D_SMA,C8678,Basic,3645368,0.0342,JLCPCB,boost diode
+D4,1,SS14 Schottky,Diode_SMD:D_SMA,C2480,Basic,2702350,0.0189,JLCPCB,USB -> VSYS
+D5,1,1N4148W,Diode_SMD:D_SOD-123,C81598,Basic,2880129,0.0122,JLCPCB,flyback across buzzer
+D11 D12 D13 D14 D15 D16 D17 D18 D19 D20 D21 D22 D23 D24 D25 D26 D27 D28 D29 D30,20,SKC6812RGBW-WS,LED_SMD:LED_SK6812_PLCC4_5.0x5.0mm_P3.2mm,C5378724,Extended,84895,0.0697,JLCPCB,"RGB + warm white, 32 bits per LED (SK6812 protocol), Economic PCBA eligible. Stock/price seen 2026-12-22"
+J1,1,USB-C (HRO TYPE-C-31-M-12),Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,Extended,202296,0.186,JLCPCB,SBU pins unused
+J2,1,JST-PH 2-pin (battery),Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,,,,,you solder,"HAND-SOLDER. Side entry, on the back. Pin 1 = GND, pin 2 = + (red)"
+J3,1,JST-XH 2-pin (buzzer),Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal,,,,,you solder,HAND-SOLDER. PASSIVE buzzer. XH (not PH) on purpose so the battery cannot be plugged in here. Side entry, on the back
+L1,1,22uH 1.8A SWPA6045S220MT,Inductor_SMD:L_Bourns_SRN6045TA,C83454,Extended,26065,0.085,JLCPCB,boost inductor
+Q1 Q2 Q3 Q5,4,AO3401A (P-FET),Package_TO_SOT_SMD:SOT-23,C15127,Basic,1668109,0.0788,JLCPCB,"battery->VSYS when USB absent (gate=VBUS). D=battery side, S=VSYS; battery power switch: S=VBAT, D=BAT_SW, gate low = on; high-side LED rail switch: S=boost out, D=LED_5V; reverse-battery protection: D=battery, S=VBAT, G=GND"
+Q4 Q6 Q7,3,2N7002 (N-FET),Package_TO_SOT_SMD:SOT-23,C8545,Basic,4629014,0.015,JLCPCB,pulls Q3 gate low when LED_EN high; buzzer driver
+R1 R2,2,5.1k,Resistor_SMD:R_0603_1608Metric,C23186,Basic,12526859,0.0015,JLCPCB,
+R3 R6 R8 R9 R15 R16 R19 R26,8,100k,Resistor_SMD:R_0603_1608Metric,C25803,Basic,17209189,0.002,JLCPCB,
+R4,1,3k,Resistor_SMD:R_0603_1608Metric,C4211,Basic,4316452,0.0021,JLCPCB,
+R5 R18 R20 R21 R22 R23 R24 R25 R27,9,1k,Resistor_SMD:R_0603_1608Metric,C21190,Basic,32360313,0.0015,JLCPCB,
+R7,1,200k,Resistor_SMD:R_0603_1608Metric,C25811,Basic,1865968,0.0015,JLCPCB,
+R10 R11 R12,3,10k,Resistor_SMD:R_0603_1608Metric,C25804,Basic,45936756,0.0017,JLCPCB,
+R13,1,51k,Resistor_SMD:R_0603_1608Metric,C23196,Basic,2343358,0.0015,JLCPCB,
+R14,1,6.8k,Resistor_SMD:R_0603_1608Metric,C23212,Basic,1379712,0.0016,JLCPCB,
+R17,1,330,Resistor_SMD:R_0603_1608Metric,C23138,Basic,3978148,0.0014,JLCPCB,
+SW1,1,OS102011MA1QN1 slide SPDT,Button_Switch_THT:SW_Slide_SPDT_Angled_CK_OS102011MA1Q,,,,,you solder,HAND-SOLDER right-angle through-hole slide switch (LCSC C226259). Pulls Q2 gate to GND = ON; carries ~42uA only
+SW2 SW3 SW4 SW5 SW6,5,TS-1187A-B-A-B tact,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,C318884,Basic,659363,0.0196,JLCPCB,5.1x5.1x1.5mm SMD tact switch
+TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 TP10 TP11 TP12 TP13 TP14 TP15 TP16 TP17 TP18 TP19 TP20,20,Test point pad D1.5mm,TestPoint:TestPoint_Pad_D1.5mm,,,,,none (bare pad),
+U1,1,ESP32-C3-WROOM-02-N4,RF_Module:ESP32-C3-WROOM-02,C2934560,Extended,2128,3.0674,JLCPCB,Economic PCBA eligible. Pad numbers per Espressif datasheet. Stock/price seen 2026-12-22
+U2,1,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,Extended,36996,0.1614,JLCPCB,"ESD array; place at connector; route D+/D- THROUGH it (pin1->pin6, pin3->pin4)"
+U3,1,TP4056-42-ESOP8,Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm,C16581,Preferred Extended,138981,0.1825,JLCPCB,TEMP tied GND (no NTC); CE tied VCC; STDBY unused; EP to GND
+U4,1,ME6211C33M5G-N,Package_TO_SOT_SMD:SOT-23-5,C82942,Extended,187490,0.0538,JLCPCB,LDO 3.3V 500mA low dropout; pin4 NC; AP2112K-3.3 is pin-compatible
+U5,1,MT3608,Package_TO_SOT_SMD:SOT-23-6,C84817,Extended,153785,0.0492,JLCPCB,pin6 NC
