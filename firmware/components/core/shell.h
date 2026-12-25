@@ -32,6 +32,7 @@ class Shell {
   Party& party() { return party_; }
   Settings& settings() { return set_; }
   int selected() const;
+  int gameId() const { return def_ ? def_->id : 0; }  // the open game, 0 = none
 
  private:
   void enter(Mode m);

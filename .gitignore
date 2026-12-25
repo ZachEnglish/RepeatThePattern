@@ -11,3 +11,6 @@ _autosave-*
 __pycache__/
 hardware/case/source/*.pkl
 hardware/case/source/output/
+
+# Built web page
+web/dist/
