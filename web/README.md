@@ -9,6 +9,7 @@ The device's own game code, compiled for the web. Once published it lives at
 | `app.js`, `style.css`, `index.html` | The page: draws the devices, passes presses in, plays the buzzer |
 | `guide.js` | How to play each game |
 | `test.js` | Opens every game and lets robots play the ones for friends |
+| `preview.png` | Screenshot used in the main readme |
 
 The games come from `firmware/components/core`, so a change there, including moving a game to
 another heart in `kPicker`, shows up here too. A new game also needs a line in `guide.js`.
