@@ -52,6 +52,8 @@ test printed yet.
 - Buzzer no bigger than 17 mm across and 8 mm tall. Please measure yours.
 
 ## Assembly
+![Exploded view of every part in assembly order, with cutaways of the screws, buttons, lights and leads](Royal%20Unicorn/exploded%20view.png)
+
 1. Lay the front face down. Drop in the five buttons.
 2. Place the switch knob in the slot beside the USB opening, wide flange inside the case.
 3. Lower the board in, lights facing down, sliding the switch lever into the knob's slot.
