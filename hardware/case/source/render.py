@@ -88,8 +88,7 @@ def meshlist(th, P):
     return out
 
 
-CENTER = {'1-sweetheart-bow': (50, 61, 0), '2-royal-crown': (50, 65, 0), '3-unicorn-stars': (50, 68, 0),
-          '4-flower-garden': (50, 50, 0), '5-royal-unicorn': (50, 70, 0)}
+CENTER = {'royal-unicorn': (50, 70, 0)}
 
 
 def views(key):

@@ -1,4 +1,4 @@
-import pickle, sys, time, numpy as np
+import pickle, time, numpy as np
 from case import *
 import engine
 
@@ -19,7 +19,6 @@ def parts(th):
 
 if __name__=='__main__':
     for th in THEMES:
-        if len(sys.argv)>1 and th.key[0] not in sys.argv[1:]: continue
         t=time.time(); P=parts(th)
         issues={}
         for k,v in P.items():

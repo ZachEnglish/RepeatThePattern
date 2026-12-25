@@ -12,9 +12,9 @@ It runs the same game code as the device.
 
 | Lights off | Lights on |
 |:---:|:---:|
-| ![Purple unicorn case with gold-edged star windows and five colored heart buttons](hardware/case/5%20Royal%20Unicorn/preview.png) | ![The same case with the star windows lit up in a pink heart shape](hardware/case/5%20Royal%20Unicorn/preview%20lit%20up.png) |
+| ![Purple unicorn case with gold-edged star windows and five colored heart buttons](hardware/case/Royal%20Unicorn/preview.png) | ![The same case with the star windows lit up in a pink heart shape](hardware/case/Royal%20Unicorn/preview%20lit%20up.png) |
 
-This is **Royal Unicorn**, the chosen case design. The case and board pictures on this page are
+The case design is called **Royal Unicorn**. The case and board pictures on this page are
 computer renders, not photos of a finished device.
 
 ## How to play
@@ -86,12 +86,6 @@ The lineup is still being tried out, so games may change or move to a different 
 | Five-Part Band | 2 to 5 devices. Press only when it is your heart's turn |
 | Last Star Shining | 2 to 5 devices. The last one without a mistake wins |
 | Friends Sky | A star for every friend you have played with |
-
-## More case designs
-
-Four other cases fit the same board.
-
-![Sweetheart Bow, Royal Crown, Unicorn Stars and Flower Garden cases with their windows lit up](hardware/case/designs%20lit%20up.png)
 
 ## The circuit board
 
