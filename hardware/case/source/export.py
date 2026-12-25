@@ -1,5 +1,5 @@
 """Write print files: per-colour STLs and PrusaSlicer multi-colour 3MFs."""
-import os, shutil, struct, sys, zipfile
+import os, shutil, struct, zipfile
 import numpy as np
 from case import *
 import engine
@@ -107,24 +107,17 @@ def button_files(th, folder):
 
 
 if __name__ == '__main__':
-    only = sys.argv[1:]                      # e.g. "5" exports just that design, leaving the rest
-    if not only:
-        shutil.rmtree(OUT, ignore_errors=True)
+    shutil.rmtree(OUT, ignore_errors=True)
     for th in THEMES:
-        if only and th.key[0] not in only:
-            continue
-        folder = f'{OUT}/{th.key[0]} {th.name}'
-        shutil.rmtree(folder, ignore_errors=True)
+        folder = f'{OUT}/{th.name}'
         os.makedirs(folder + '/STL')
         fr = {c: flip(t, FACE_OUT) for c, t in colour_meshes(front_shell(th)).items()}
         print(th.name, 'front', *plate(th, fr, folder, 'front', 'front'))
         print(th.name, 'back', *plate(th, colour_meshes(back_shell(th)), folder, 'back', 'back'))
         button_files(th, folder)
-    if only:
-        sys.exit()
     # small coupon: one window, one button hole, one cap
     th = THEMES[0]
-    folder = f'{OUT}/0 Test piece - print this first'
+    folder = f'{OUT}/Test piece - print this first'
     os.makedirs(folder + '/STL')
     fr = {c: flip(t, FACE_OUT) for c, t in colour_meshes(front_shell(th, crop=(11.5, -1.0, 28.5, 30.5))).items()}
     print('test', *plate(th, fr, folder, 'test', 'test piece'))

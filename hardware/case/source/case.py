@@ -1,4 +1,4 @@
-"""Repeat The Pattern - case designs for board v0.8.
+"""Repeat The Pattern - Royal Unicorn case for board v0.8.
 
 Coordinates: mm.  X = KiCad x-50,  Y = 100-(KiCad y-50)  (so "up" on the game is +Y),
 Z = 0 at the top face of the PCB, + toward the player.
@@ -98,14 +98,6 @@ def gem(cx, cy, w):
     c = h * 0.55
     return _sdf(cx, cy, h + 4).polygon([(cx - c, cy + h), (cx + c, cy + h), (cx + h, cy + c), (cx + h, cy - c),
                                         (cx + c, cy - h), (cx - c, cy - h), (cx - h, cy - c), (cx - h, cy + c)])
-
-
-def flower(cx, cy, r):
-    s = _sdf(cx, cy, r + 4).circle(cx, cy, r * 0.52)
-    for i in range(5):
-        a = np.radians(90 + 72 * i)
-        s = s.circle(cx + r * 0.58 * np.cos(a), cy + r * 0.58 * np.sin(a), r * 0.43)
-    return s
 
 
 def sparkle(cx, cy, r):
@@ -308,7 +300,7 @@ def slider():
     return m.build()
 
 
-# ================================================================ the four designs
+# ================================================================ the design
 def scatter(m, face, spots, colour='glitter'):
     for x, y, r in spots:
         m.paint(sparkle(x, y, r).region() & face.reg, INLAY, FACE_OUT, colour)
@@ -317,211 +309,9 @@ def scatter(m, face, spots, colour='glitter'):
 GRID_SPARKS = [(x, y, 2.3) for x in (27.5, 72.5) for y in (60, 30)] + [(x, 45, 2.3) for x in (42.5, 57.5)]
 
 
-class Sweetheart(Theme):
-    name, key = 'Sweetheart Bow', '1-sweetheart-bow'
-    topper_colour = 'accent'
-    colours = {'body': ('Basic Hot Pink', '#F5547C', False), 'white': WHITE,
-               'accent': ('Basic Purple', '#5E43B7', False), 'glitter': GOLD}
-
-    @staticmethod
-    def loop(sign, grow=0.0):
-        t = np.linspace(0, 2 * np.pi, 90, endpoint=False)
-        u = (1 - np.cos(t)) / 2
-        return np.c_[50 + sign * (2 + 26 * u), 111 + (10.5 + grow) * np.sin(t) * u ** 0.45 + 2.5 * u]
-
-    def outline(self, s):
-        bow = s.like(np.full(s.d.shape, 1e3))
-        for sign in (-1, 1):
-            loop = bow.like(np.full(s.d.shape, 1e3)).polygon(self.loop(sign))
-            tail = bow.like(np.full(s.d.shape, 1e3)).polygon([(50 + sign * 5, 106), (50 + sign * 27, 101.5),
-                                                             (50 + sign * 31, 97), (50 + sign * 4, 98)])
-            bow = bow.like(np.minimum(bow.d, np.minimum(loop.d - 1.5, tail.d - 1.0)))
-        return bow.rbox(43.5, 101, 56.5, 118, 5.5)
-
-    def window(self, cx, cy):
-        return heart(cx, cy, 11.0)
-
-    def cap_shape(self):
-        return heart(0, 0, 10.6)
-
-    def holes(self):
-        return heart(BUZZER[0], BUZZER[1], 17)
-
-    def decorate(self, m, face):
-        # bow detail: folds, knot and jewel
-        for sign in (-1, 1):
-            fold = SDF(10, 98, 90, 130, 0.08)
-            for dy, x1 in ((3.6, 19), (-3.6, 20)):
-                xs = np.linspace(8, x1, 20)
-                fold = fold.stroke([(50 + sign * x, 111 + dy * ((x - 4) / 15) ** 0.8 + 1.2) for x in xs], 1.7)
-            m.paint(fold.region() & face.reg, INLAY, FACE_OUT, 'body')
-        m.paint(rrect(43.8, 103.0, 56.2, 117.6, 5.0) & face.reg, INLAY, FACE_OUT, 'body')
-        m.paint(heart(50, 110.5, 8.5).region() & face.reg, INLAY, FACE_OUT, 'glitter')
-        for cx, cy in LEDS:                       # fine glitter halo round every heart
-            w = heart(cx, cy, 11.0)
-            m.paint((w.region(1.5) - w.region(0.7)) & face.reg, INLAY, FACE_OUT, 'glitter')
-        self.title(m, face, 'accent', 'white')
-        scatter(m, face, GRID_SPARKS)
-        scatter(m, face, [(6, 88, 4.2), (10, 76, 2.4), (93, 58, 4.2), (6, 46, 3.6), (93, 38, 2.6),
-                          (8, 20, 4.5), (93, 76, 2.2), (5, 62, 2.2), (95, 20, 3.6)])
-        for x, y, w in ((7, 33, 6), (93, 48, 5), (7, 70, 5), (94, 88, 0.1), (93, 28, 4)):
-            if w > 1:
-                m.paint(heart(x, y, w).region() & face.reg, INLAY, FACE_OUT, 'white')
-
-
-class Crown(Theme):
-    name, key = 'Royal Crown', '2-royal-crown'
-    topper_colour = 'glitter'
-    colours = {'body': ('Matte Sakura Pink', '#E8AFCF', False), 'white': WHITE,
-               'accent': ('Basic Magenta', '#EC008C', False), 'glitter': GOLD}
-    TIPS = [(12, 118, 4.0), (31, 124, 4.0), (50, 130, 4.6), (69, 124, 4.0), (88, 118, 4.0)]
-
-    def outline(self, s):
-        c = s.like(np.full(s.d.shape, 1e3)).polygon(
-            [(8, 99), (12, 118), (22, 108), (31, 124), (40, 109), (50, 130), (60, 109), (69, 124), (78, 108), (88, 118),
-             (92, 99)])
-        d = c.d - 0.8
-        t = s.like(d)
-        for x, y, r in self.TIPS:
-            t = t.circle(x, y, r)
-        return t
-
-    def window(self, cx, cy):
-        return gem(cx, cy, 10.4)
-
-    def cap_shape(self):
-        return gem(0, 0, 10.4)
-
-    def holes(self):
-        x, y = BUZZER
-        return _sdf(x, y, 13).polygon([(x - 8, y - 5), (x - 8, y + 6), (x - 4, y + 1), (x, y + 8), (x + 4, y + 1),
-                                       (x + 8, y + 6), (x + 8, y - 5)])
-
-    def decorate(self, m, face):
-        for x, y, r in self.TIPS:
-            m.paint(circle(x, y, r - 1.5) & face.reg, INLAY, FACE_OUT, 'accent')
-        for x, y, w in ((50, 113, 8.5), (30, 107.5, 6.0), (70, 107.5, 6.0)):
-            m.paint(gem(x, y, w).region(0.9) & face.reg, INLAY, FACE_OUT, 'white')
-            m.paint(gem(x, y, w).region(0.0) & face.reg, INLAY, FACE_OUT, 'accent')
-        for cx, cy in LEDS:                       # gold bezel round each jewel
-            w = gem(cx, cy, 10.4)
-            m.paint((w.region(1.5) - w.region(0.0)) & face.reg, INLAY, FACE_OUT, 'glitter')
-        self.title(m, face, 'accent', 'white')
-        scatter(m, face, GRID_SPARKS, 'white')
-        scatter(m, face, [(6, 90, 4.4), (94, 62, 4.0), (6, 60, 3.0), (7, 30, 4.2), (93, 34, 3.0), (6, 12, 2.6),
-                          (94, 12, 2.6)], 'glitter')
-        for x, y in ((8, 75), (92, 48), (8, 45), (93, 80)):
-            m.paint(gem(x, y, 5.0).region(0.8) & face.reg, INLAY, FACE_OUT, 'glitter')
-            m.paint(gem(x, y, 5.0).region(0.0) & face.reg, INLAY, FACE_OUT, 'accent')
-
-
-class Unicorn(Theme):
-    name, key = 'Unicorn Stars', '3-unicorn-stars'
-    topper_colour = 'body'
-    colours = {'body': ('Matte Lilac Purple', '#AE96D4', False), 'white': WHITE,
-               'accent': ('Basic Hot Pink', '#F5547C', False), 'glitter': GOLD}
-    HORN = [(40.5, 101), (50, 130), (59.5, 101)]
-
-    def outline(self, s):
-        t = s.like(np.full(s.d.shape, 1e3))
-        horn = t.polygon(self.HORN)
-        t = t.like(horn.d - 2.2)
-        for pts in ([(5, 99), (9, 122), (31, 101)], [(95, 99), (91, 122), (69, 101)]):
-            e = t.like(np.full(s.d.shape, 1e3)).polygon(pts)
-            t = t.like(np.minimum(t.d, e.d - 2.2))
-        return t
-
-    def window(self, cx, cy):
-        return star(cx, cy - 0.45, 6.4, 0.60, 5, 1.0)
-
-    def cap_shape(self):
-        return star(0, -0.2, 6.0, 0.64, 5, 1.1)
-
-    def holes(self):
-        return star(BUZZER[0], BUZZER[1], 11, 0.6)
-
-    def decorate(self, m, face):
-        m.paint(poly(self.HORN) & face.reg, INLAY, FACE_OUT, 'white')
-        for y in (105, 112.5, 120, 127):          # spiral stripes on the horn
-            band = SDF(30, 96, 70, 140, 0.08).stroke([(38, y - 3), (62, y + 3)], 2.4)
-            m.paint(band.region() & poly(self.HORN) & face.reg, INLAY, FACE_OUT, 'glitter')
-        for pts in ([(9.5, 103), (11, 116), (24, 103.5)], [(90.5, 103), (89, 116), (76, 103.5)]):
-            m.paint(SDF(0, 95, 100, 126, 0.08).polygon(pts).region(0.8) & face.reg, INLAY, FACE_OUT, 'accent')
-        self.title(m, face, 'white', 'accent')
-        for cx, cy in LEDS:
-            w = self.window(cx, cy)
-            m.paint((w.region(1.2) - w.region(0.0)) & face.reg, INLAY, FACE_OUT, 'accent')
-        scatter(m, face, GRID_SPARKS)
-        scatter(m, face, [(7, 90, 4.6), (93, 57, 3.0), (7, 16, 3.0), (94, 14, 4.4), (5, 40, 2.4)])
-        # mane: three flowing ribbons down the left edge
-        for k, colour in enumerate(('accent', 'glitter', 'white')):
-            yy = np.linspace(24, 82, 80)
-            xx = 1.0 + 3.1 * k + 1.5 * np.sin(yy / 7.0 + k * 0.5)
-            r = SDF(-6, 20, 16, 86, 0.08).stroke(list(zip(xx, yy)), 1.9)
-            m.paint(r.region() & face.reg, INLAY, FACE_OUT, colour)
-        for x, y, r in ((94, 42, 3.6), (93, 27, 2.6)):
-            m.paint(star(x, y, r).region() & face.reg, INLAY, FACE_OUT, 'white')
-
-
-class Flower(Theme):
-    name, key = 'Flower Garden', '4-flower-garden'
-    topper_colour = 'body'
-    colours = {'body': ('Matte Sakura Pink', '#E8AFCF', False), 'white': WHITE,
-               'accent': ('Basic Magenta', '#EC008C', False), 'glitter': ('Matte Grass Green', '#61C680', False)}
-
-    def wall_outline(self, s):
-        """Scalloped petal edge on the top, left and bottom; right side stays flat for USB and switch."""
-        t = s
-        for x in np.linspace(5, 95, 7):
-            t = t.circle(x, 100 + MARGIN - 5.5, 8.6).circle(x, -MARGIN + 5.5, 8.6)
-        for y in np.linspace(12, 88, 6):
-            t = t.circle(-MARGIN + 5.5, y, 8.6)
-        return t
-
-    def window(self, cx, cy):
-        return flower(cx, cy, 6.1)
-
-    def cap_shape(self):
-        return flower(0, 0, 5.9)
-
-    def holes(self):
-        return flower(BUZZER[0], BUZZER[1], 10)
-
-    def decorate(self, m, face):
-        for cx, cy in LEDS:
-            w = self.window(cx, cy)
-            m.paint((w.region(1.3) - w.region(0.0)) & face.reg, INLAY, FACE_OUT, 'accent')
-        self.title(m, face, 'accent', 'white')
-
-        def bloom(x, y, r, petal, eye):
-            m.paint(flower(x, y, r).region() & face.reg, INLAY, FACE_OUT, petal)
-            m.paint(circle(x, y, r * 0.32) & face.reg, INLAY, FACE_OUT, eye)
-
-        def leaf(x, y, ang, L=6.5):
-            a = np.radians(ang)
-            u = np.array([np.cos(a), np.sin(a)])
-            v = np.array([-u[1], u[0]])
-            pts = [(x, y) + u * L * t + v * s * L * 0.27 * np.sin(np.pi * t) for s, ts in
-                   ((1, np.linspace(0, 1, 16)), (-1, np.linspace(1, 0, 16))) for t in ts]
-            m.paint(SDF(x - 9, y - 9, x + 9, y + 9, 0.08).polygon(pts).region(0.1) & face.reg, INLAY, FACE_OUT, 'glitter')
-
-        vine = SDF(-6, 8, 16, 96, 0.08).stroke(
-            [(5 + 3.5 * np.sin(y / 9.0), y) for y in np.linspace(12, 90, 90)], 1.3)
-        m.paint(vine.region() & face.reg, INLAY, FACE_OUT, 'glitter')
-        for y, ang in ((20, 30), (34, 150), (50, 25), (66, 155), (80, 30)):
-            leaf(5 + 3.5 * np.sin(y / 9.0), y, ang)
-        for x, y, r in ((6, 90, 6.0), (8, 57, 4.6), (5, 10, 4.6), (7, 40, 3.2)):
-            bloom(x, y, r, 'white', 'accent')
-        for x, y, r, a in ((94, 57, 5.0, 130), (94, 30, 4.2, 230), (93.5, 12, 3.2, 110)):
-            leaf(x, y, a)
-            bloom(x, y, r, 'white', 'accent')
-        for x, y in ((27.5, 60), (72.5, 60), (42.5, 45), (57.5, 45), (27.5, 30), (72.5, 30)):
-            bloom(x, y, 2.6, 'white', 'glitter')
-
-
-class RoyalUnicorn(Unicorn):
-    """Unicorn body and star windows, heart buttons, gold highlights, a little crown on the horn."""
-    name, key = 'Royal Unicorn', '5-royal-unicorn'
+class RoyalUnicorn(Theme):
+    """Unicorn ears and horn, star windows, heart buttons, gold highlights, a little crown on the horn."""
+    name, key = 'Royal Unicorn', 'royal-unicorn'
     topper_colour = 'body'
     colours = {'body': ('Matte Lilac Purple', '#AE96D4', False), 'white': WHITE,
                'accent': ('Basic Hot Pink', '#F5547C', False), 'glitter': GOLD}
@@ -535,15 +325,26 @@ class RoyalUnicorn(Unicorn):
         return [(50 + x, self.BASE + y) for x, y in self.PTS]
 
     def outline(self, s):
-        t = super().outline(s)
+        t = s.like(np.full(s.d.shape, 1e3))
+        horn = t.polygon(self.HORN)
+        t = t.like(horn.d - 2.2)
+        for pts in ([(5, 99), (9, 122), (31, 101)], [(95, 99), (91, 122), (69, 101)]):
+            e = t.like(np.full(s.d.shape, 1e3)).polygon(pts)
+            t = t.like(np.minimum(t.d, e.d - 2.2))
         c = s.like(np.full(s.d.shape, 1e3)).polygon(self.crown_pts())
         t = t.like(np.minimum(t.d, c.d - 1.15))
         for x, y, r in self.TIPS:
             t = t.circle(50 + x, self.BASE + y, r)
         return t
 
+    def window(self, cx, cy):
+        return star(cx, cy - 0.45, 6.4, 0.60, 5, 1.0)
+
     def cap_shape(self):
         return heart(0, 0, 10.6)
+
+    def holes(self):
+        return star(BUZZER[0], BUZZER[1], 11, 0.6)
 
     def decorate(self, m, face):
         horn = poly(self.HORN) & face.reg
@@ -581,6 +382,6 @@ class RoyalUnicorn(Unicorn):
             m.paint(heart(x, y, w).region() & face.reg, INLAY, FACE_OUT, 'white')
 
 
-THEMES = [Sweetheart(), Crown(), Unicorn(), Flower(), RoyalUnicorn()]
+THEMES = [RoyalUnicorn()]
 for _th in THEMES:
     _th.colours = {**BUTTON_COLOURS, **_th.colours}

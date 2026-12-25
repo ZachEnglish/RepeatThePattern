@@ -35,10 +35,10 @@ wired differently.
 
 ## Case: `case/`
 
-Five designs that fit board v0.8. **5 Royal Unicorn** is the chosen one. Start with
+The **Royal Unicorn** case fits board v0.8. Start with
 [case/README.md](case/README.md) for filaments, print settings and assembly, and print the
 test piece first. Nothing had been test printed when these files were added.
 
 `case/source/` holds the Python that generates the case files. It needs numpy, scipy,
-scikit-image and matplotlib. Run `python export.py`, or `python export.py 5` for one design.
+scikit-image and matplotlib. Run `python export.py`.
 Results go to `case/source/output/`.
