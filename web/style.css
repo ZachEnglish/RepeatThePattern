@@ -1,0 +1,165 @@
+@font-face {
+  font-family: Fredoka;
+  src: url(fonts/fredoka.woff2) format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --night: #2b1840;
+  --plum: #3d2559;
+  --ink: #2b1840;
+  --light: #fdf3fa;
+  --soft: #dcc8ea;
+  --pink: #f5547c;
+  --gold: #f0c860;
+  --sakura: #fbd3e4;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--light);
+  font: 17px/1.5 Fredoka, "Trebuchet MS", system-ui, sans-serif;
+  touch-action: manipulation;
+}
+[hidden] { display: none !important; }
+header, main, #games {
+  padding-left: max(16px, 4vw, env(safe-area-inset-left));
+  padding-right: max(16px, 4vw, env(safe-area-inset-right));
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+}
+h1 { font-size: 20px; font-weight: 600; margin: 0; }
+h2 { font-size: 32px; line-height: 1.1; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+p { margin: 0 0 14px; max-width: 62ch; }
+
+button {
+  font: inherit;
+  font-weight: 500;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--plum);
+  color: var(--light);
+  cursor: pointer;
+}
+button:hover { background: #4e3270; }
+button.main { background: var(--pink); color: #2a0815; font-weight: 600; }
+button.main:hover { background: #ff7596; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding-bottom: 36px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* The devices */
+#stage { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.toy { width: min(100%, 460px); margin: 0; }
+#friends { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 12px 16px; width: 100%; }
+#friends:empty { display: none; }
+/* On a phone, friends sit small above your own device, so everyone fits on one screen. */
+#friends { order: -1; }
+#friends .toy.robot { width: 21%; }
+#stage.party #friends .toy.robot:only-child { width: 34%; }
+#friends .toy:not(.robot) { width: min(100%, 460px); }
+.toy .body { position: relative; }
+.toy svg { display: block; width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.toy canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.toy text { font: 600 9.7px Fredoka, "Trebuchet MS", sans-serif; }
+.heart { cursor: pointer; touch-action: none; outline: none; }
+.heart .cap { transition: transform 60ms; }
+.heart.down .cap { transform: translateY(1.1px); }
+.heart:focus-visible .ring { stroke: var(--gold); stroke-width: 1.4; }
+.robot .heart { cursor: default; }
+.toy figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 15px;
+}
+.toy figcaption button { padding: 6px 14px; font-size: 15px; }
+
+@media (max-width: 859px) { .robot figcaption span { display: none; } .robot figcaption button { font-size: 13px; padding: 4px 8px; line-height: 1.15; } }
+
+/* What is happening */
+#now { padding-top: 4px; }
+#how { font-size: 18px; }
+#status { color: var(--gold); font-weight: 500; }
+#status:empty, #how:empty { display: none; }
+#actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.keys { color: var(--soft); font-size: 15px; }
+kbd { font: inherit; font-weight: 600; color: var(--light); background: var(--plum); border-radius: 6px; padding: 1px 7px; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { padding: 0 0 6px; font-weight: 500; }
+.pick { display: flex; gap: 8px; }
+.pick button { width: 48px; padding: 0; }
+.pick button[aria-pressed=true] { background: var(--gold); color: var(--ink); font-weight: 600; }
+@media (hover: none) { .keys { display: none; } }
+
+#extra:not(:empty) { margin-bottom: 18px; }
+.dials { list-style: none; margin: 0; padding: 0; }
+.dials li { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+.dials b { margin-left: auto; font-weight: 600; }
+.dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.code { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 2px 14px; margin: 0; padding: 0; list-style: none; }
+.code li { display: flex; align-items: center; gap: 3px; font-size: 15px; }
+.code span { min-width: 20px; font-weight: 600; }
+.code .wide { grid-column: span 2; }
+.code .wide span { min-width: 124px; font-weight: 500; }
+.code i { width: 10px; height: 10px; border-radius: 50%; background: #573a76; }
+
+/* The list */
+#games { background: var(--sakura); color: var(--ink); padding-top: 36px; padding-bottom: 56px; }
+#games > * { max-width: 1240px; margin-left: auto; margin-right: auto; }
+#games > p { margin-bottom: 18px; max-width: 1240px; }
+#games button { background: none; color: inherit; border-radius: 12px; }
+#tabs { display: flex; gap: 6px; margin-bottom: 12px !important; }
+#games #tabs button { flex: 1; padding: 4px 0; font-size: 13px; display: grid; justify-items: center; }
+#games #tabs button[aria-pressed=true] { background: #fff; }
+#tabs svg, #columns svg { width: 28px; height: 28px; display: block; }
+.column { display: none; }
+.column.open { display: block; }
+.column h3 { display: none; align-items: center; gap: 8px; font-size: 20px; font-weight: 600; margin: 0 0 6px 8px; }
+.column ol { list-style: none; margin: 0; padding: 0; }
+#games li button { width: 100%; text-align: left; padding: 8px 12px; display: block; line-height: 1.25; }
+#games li button:hover { background: #fff; }
+#games li button[aria-current=true] { background: var(--pink); }
+#games small { display: block; font-size: 14px; font-weight: 400; }
+
+@media (min-width: 860px) {
+  main { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr); gap: 48px; align-items: center; }
+  main.wide { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); }
+  .toy { width: min(100%, 520px, 62vh); }
+  #stage { flex-direction: row; justify-content: center; align-items: end; }
+  #friends { order: 1; }
+  .party > .toy { width: min(62%, 62vh); flex: none; }
+  .party > #friends { width: min(36%, 300px); }
+  .party #friends .toy, .party #friends .toy.robot { width: calc(50% - 8px); }
+  .party #friends .toy:only-child { width: min(100%, 260px) !important; }
+  .pair > .toy, .pair > #friends { width: min(calc(50% - 8px), 62vh); }
+  #stage.pair { align-items: start; }
+  .pair #friends .toy { width: 100%; }
+  h2 { font-size: 40px; }
+  #tabs { display: none; }
+  #columns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .column { display: block; }
+  .column h3 { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) { .heart .cap { transition: none; } }

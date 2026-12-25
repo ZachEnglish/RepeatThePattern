@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Repeat The Pattern</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Play the games from the Repeat The Pattern handheld in your browser: 20 stars, five hearts, 35 games.">
+<meta name="theme-color" content="#2b1840">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C4 19 2 13 4 8c3-6 10-5 12 0 2-5 9-6 12 0 2 5 0 11-12 20z' fill='%23f5547c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Repeat The Pattern</h1>
+  <button id="sound" type="button" aria-pressed="true">Sound on</button>
+</header>
+
+<main>
+  <div id="stage"><div id="friends"></div></div>
+
+  <section id="now">
+    <h2 id="title">Loading the games</h2>
+    <p id="how"></p>
+    <p id="status" aria-live="polite"></p>
+    <div id="actions">
+      <button id="play" type="button" class="main" hidden>Play</button>
+      <button id="home" type="button" class="main" hidden>Back to all games</button>
+      <button id="settings" type="button" hidden>Settings</button>
+    </div>
+    <div id="extra"></div>
+    <p class="keys">Keys <kbd>1</kbd> to <kbd>5</kbd> are the hearts, so you can hold several at once. With a mouse, hold <kbd>Shift</kbd> while you click them, then let go of <kbd>Shift</kbd>.</p>
+    <fieldset id="count">
+      <legend>Devices</legend>
+      <div class="pick"></div>
+    </fieldset>
+  </section>
+</main>
+
+<section id="games">
+  <h2>All the games</h2>
+  <p>Each heart opens its own column, in this order, just like on the device.</p>
+  <div id="tabs" role="group" aria-label="Choose a heart"></div>
+  <div id="columns"></div>
+</section>
+
+<noscript>The games need JavaScript.</noscript>
+<script src="games.js"></script>
+<script src="guide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
