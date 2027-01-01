@@ -24,8 +24,9 @@ They are all the same shape, so put the colours in any order.
 
 ## Print the test piece first
 "Test piece" is one light window and one button hole. Print it with any one button from the
-"Royal Unicorn/Buttons" folder. Check that the button moves freely and that a phone torch behind the window glows nicely. Nothing here has been
-test printed yet.
+"Royal Unicorn/Buttons" folder. Check that the button moves freely and that a phone torch behind the window glows nicely. An earlier
+test piece with 0.8 mm (4 layer) stars printed well but glowed a little muted, so the stars are now 0.6 mm.
+The 0.6 mm version has not been test printed yet.
 
 ## Files in the Royal Unicorn folder
 - front.3mf, back.3mf: for PrusaSlicer. Select your
@@ -40,7 +41,8 @@ test printed yet.
 - 0.2 mm layers, 3 walls, 15-20% infill, no supports.
 - Largest plate is about 108 x 140 mm.
 - A textured or holographic build sheet makes the front face sparkle.
-- Slot 2 is also the light diffuser (0.8 mm thick). Check the glow with the test piece.
+- Slot 2 is also the light diffuser. The star windows are 0.6 mm thick, which is 3 layers at 0.2 mm
+  (first layer 0.2 mm too). The other colour details are 0.8 mm. Check the glow with the test piece.
 - PLA Sparkle: use a 0.4 mm or larger nozzle, not 0.2. Bambu recommends hardened steel;
   0.4 mm stainless is also on its recommended list.
 - PLA softens in heat, so don't leave the game in a hot car.

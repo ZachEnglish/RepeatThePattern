@@ -22,6 +22,7 @@ RADIUS = 9.0
 CAV = 0.4                        # clearance round the PCB
 FACE_IN, FACE_OUT = 5.5, 7.5
 INLAY = 6.7                      # colour inlays occupy the outer 0.8 mm
+STAR_IN = 6.9                    # star windows are thinner, 0.6 mm = 3 layers, to let more light out
 SEAM = -1.6                      # front/back split = underside of the PCB
 BACK_IN, BACK_OUT = -10.1, -12.1
 CHAMBER_Z = 2.2
@@ -203,8 +204,8 @@ def front_shell(th, crop=None):     # crop=(x0,y0,x1,y1) cuts out a test piece
         w = th.window(cx, cy)
         hole = w.region(0.0)
         m.add(w.region(1.45) - w.region(0.45), CHAMBER_Z, FACE_IN, 'body')
-        m.cut(hole, CHAMBER_Z, INLAY)
-        m.add(hole, INLAY, FACE_OUT, 'lamp')
+        m.cut(hole, CHAMBER_Z, STAR_IN)
+        m.add(hole, STAR_IN, FACE_OUT, 'lamp')
     # charging indicator (red LED under a tiny window)
     cx, cy = CHARGE_LED
     m.add(circle(cx, cy, 2.4) - circle(cx, cy, 1.6), 1.3, FACE_IN, 'body')
