@@ -24,7 +24,10 @@ FACE_IN, FACE_OUT = 5.5, 7.5
 INLAY = 6.7                      # colour inlays occupy the outer 0.8 mm
 STAR_IN = 6.9                    # star windows are thinner, 0.6 mm = 3 layers, to let more light out
 SEAM = -1.6                      # front/back split = underside of the PCB
-BACK_IN, BACK_OUT = -10.1, -12.1
+BACK_IN, BACK_OUT = -13.1, -15.1
+HEAD_SEAT = -8.1                 # underside of the screw heads: M3 x 12 reaches 3.9 mm into the front posts
+BUZZER_R = 6.0                   # 12 mm buzzer, up to 9.5 mm tall without its pins
+BUZZER_SEAT = BACK_IN - 0.6      # its rim rests here, with a 0.4 mm air gap under the middle
 CHAMBER_Z = 2.2
 ROUND = [(0.0, 0.2, 0.12), (0.2, 0.4, 0.35), (0.4, 0.6, 0.75)]   # (from, to, inset) near an outer face
 
@@ -152,9 +155,6 @@ class Theme:
     def decorate(self, m, face):
         pass
 
-    def holes(self):
-        return heart(BUZZER[0], BUZZER[1], 17)
-
     def title(self, m, face, colour='accent', halo=None):
         for text, base, cap, w, right in (('Repeat The', 88.6, 6.8, 1.3, 73.8), ('Pattern', 75.7, 7.9, 1.5, None)):
             t = lettering(text, 50, base, cap, w, right)
@@ -234,6 +234,15 @@ def shift(reg, dx, dy):
 
 
 # ---------------------------------------------------------------- back shell
+def sound_holes():
+    """Centre hole plus the ten corners of a star, all inside the buzzer's air gap."""
+    pts = [BUZZER]
+    for k in range(10):
+        a, r = np.radians(90 + 36 * k), 4.1 if k % 2 == 0 else 2.5
+        pts.append((BUZZER[0] + r * np.cos(a), BUZZER[1] + r * np.sin(a)))
+    return pts
+
+
 def back_shell(th):
     m = Model()
     walls = th.wall_outline(base_outline_sdf())
@@ -249,24 +258,26 @@ def back_shell(th):
     fence = rect(x0 - 1.3, y0 - 1.3, x1 + 1.3, y1 + 1.3) - rect(x0, y0, x1, y1)
     m.add(fence - rect(44, y1 - 0.5, 68, y1 + 2) - rect(x1 - 0.5, 34, x1 + 2, 42), BACK_IN, BACK_IN + 4.5, 'body')
 
-    # buzzer cradle and sound holes
+    # buzzer cradle: three springy fingers with small grip ribs, over a shallow pocket in the floor
     bx, by = BUZZER
-    m.add(circle(bx, by, 10.0) - circle(bx, by, 8.75), BACK_IN, BACK_IN + 3.0, 'body')
-    m.cut(rect(bx - 2.5, by + 7, bx + 2.5, by + 12), BACK_IN, BACK_IN + 3.0)   # wire exit
-    mask = th.holes()
-    for i in range(-4, 5):
-        for j in range(-4, 5):
-            x, y = bx + i * 2.7 + (j % 2) * 1.35, by + j * 2.4
-            col, row = int(round((x - mask.x[0]) / mask.step)), int(round((y - mask.y[0]) / mask.step))
-            if 0 <= row < mask.d.shape[0] and 0 <= col < mask.d.shape[1] and mask.d[row, col] < -0.4 \
-                    and np.hypot(x - bx, y - by) < 7.6:
-                m.cut(circle(x, y, 0.85, 14), BACK_OUT, BACK_IN)
+    ring = circle(bx, by, BUZZER_R + 1.8) - circle(bx, by, BUZZER_R + 0.3)
+    for a in np.radians((30, 150, 270)):
+        ring = ring | circle(bx + (BUZZER_R + 0.55) * np.cos(a), by + (BUZZER_R + 0.55) * np.sin(a), 0.5)
+    for a in np.radians((90, 210, 330)):
+        u, v = np.array([np.cos(a), np.sin(a)]), np.array([-np.sin(a), np.cos(a)])
+        ring = ring - poly([(bx, by) + u * p + v * q for p, q in ((3, -1), (10, -1), (10, 1), (3, 1))])
+    m.add(ring, BACK_IN, BACK_IN + 4.4, 'body')
+    m.cut(circle(bx, by, BUZZER_R + 0.3), BUZZER_SEAT, BACK_IN)
+    m.cut(circle(bx, by, BUZZER_R - 1.0), BUZZER_SEAT - 0.4, BACK_IN)
+    for x, y in sound_holes():
+        m.cut(circle(x, y, 0.8), BACK_OUT, BACK_IN)
 
     # screw posts: M3 x 12 from behind, head recessed
     for x, y in HOLES:
         m.add(circle(x, y, 4.1), BACK_IN, SEAM, 'body')
+        m.add(circle(x, y, 4.7), BACK_IN, HEAD_SEAT + 2.0, 'body')       # thicker round the deep recess
         m.cut(circle(x, y, 1.75), BACK_OUT, SEAM)
-        m.cut(circle(x, y, 3.2), BACK_OUT, BACK_OUT + 4.0)
+        m.cut(circle(x, y, 3.2), BACK_OUT, HEAD_SEAT)
 
     m.cut(rect(99.5, USB_Y - 6.9, 130, USB_Y + 6.9), -2.15, 5.3)
     m.add(rect(100.5, SW_Y - 3.15, 100 + MARGIN, SW_Y + 3.15), SEAM, 0.4, 'body')   # fills under the slider
@@ -343,9 +354,6 @@ class RoyalUnicorn(Theme):
 
     def cap_shape(self):
         return heart(0, 0, 10.6)
-
-    def holes(self):
-        return star(BUZZER[0], BUZZER[1], 11, 0.6)
 
     def decorate(self, m, face):
         horn = poly(self.HORN) & face.reg
