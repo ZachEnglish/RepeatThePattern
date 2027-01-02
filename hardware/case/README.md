@@ -50,8 +50,8 @@ The 0.6 mm version has not been test printed yet.
 
 ## You will need
 - 4 x M3 x 12 screws (head up to 6 mm across). They cut into the plastic; snug, not tight.
-- Thin double-sided foam tape for the battery and buzzer.
-- Buzzer no bigger than 17 mm across and 8 mm tall. Please measure yours.
+- Thin double-sided foam tape for the battery.
+- A passive buzzer 12 mm across and up to 9.5 mm tall, not counting its pins. Please measure yours.
 
 ## Assembly
 ![Exploded view of every part in assembly order, with cutaways of the screws, buttons, lights and leads](Royal%20Unicorn/exploded%20view.png)
@@ -59,7 +59,9 @@ The 0.6 mm version has not been test printed yet.
 1. Lay the front face down. Drop in the five buttons.
 2. Place the switch knob in the slot beside the USB opening, wide flange inside the case.
 3. Lower the board in, lights facing down, sliding the switch lever into the knob's slot.
-4. In the back, tape the buzzer in the round cradle and the battery in the rectangle.
+4. Trim the buzzer's pins to about 1.5 mm, solder on its two wires and insulate the joints. Press it into the
+   round cradle with the pins facing you. Don't put tape under it, because that would block the sound holes.
+   If it is loose, wrap a turn of tape round its side. Tape the battery in the rectangle.
 5. BEFORE plugging in the battery, check the red wire meets the + mark on the board.
 6. Plug in both leads, close without pinching wires, fit the 4 screws.
 
